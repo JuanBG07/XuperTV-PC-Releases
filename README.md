@@ -6,10 +6,11 @@ Descarga el archivo para tu equipo desde la [última versión](https://github.co
 |---|---|
 | PC con Windows de 64 bits | `Xuper-TV-PC-Setup` (termina en `.exe`) |
 | Tablet Android 11 o superior | `Xuper-TV-Tablet` (termina en `.apk`) |
+| Celular Android 11 o superior | `Xuper-TV-Mobile` (termina en `.apk`) |
 
 Después, la app avisa cuando hay una versión nueva.
 
-En la tablet, abre el archivo descargado y, si Android lo pide, permite instalar apps desde el navegador.
+En la tablet o el celular, abre el archivo descargado y, si Android lo pide, permite instalar apps desde el navegador.
 
 ## Novedades de la 0.21.0
 
