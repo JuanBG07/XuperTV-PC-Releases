@@ -18,31 +18,36 @@ a:focus { outline: 4px solid #fff; outline-offset: 4px; }
 <body>
 <main>
 <img src="logo.svg" alt="Xuper TV">
-<p id="texto">Buscando la última versión…</p>
-<a id="bajar" href="https://github.com/JuanBG07/XuperTV-PC-Releases/releases/latest">Descargar</a>
+<p id="texto">Buscando la última versión para TV Android…</p>
+<!-- Sin JavaScript, el botón baja la versión de respaldo. -->
+<a id="bajar" href="https://github.com/JuanBG07/XuperTV-PC-Releases/releases/download/v0.25.0/Xuper-TV-TV-0.25.0.apk">Descargar</a>
+<noscript><p>Pulsa Descargar.</p></noscript>
 </main>
 <script>
-/* Lleva siempre al APK de TV de la última versión publicada. Escrito con lo más
+/* Lleva siempre al archivo de la última versión publicada. Escrito con lo más
    básico: Downloader usa el navegador que traiga la tele. */
 (function () {
   var texto = document.getElementById("texto"), bajar = document.getElementById("bajar"), r = new XMLHttpRequest();
-  function falla() { texto.textContent = "No se pudo buscar la última versión. Pulsa Descargar para verla en GitHub."; bajar.focus(); }
+  var sitio = "https://github.com/JuanBG07/XuperTV-PC-Releases/releases/";
+  function baja(v, url) {
+    bajar.href = url;
+    texto.textContent = "Versión " + v + " para TV Android. Si la descarga no empieza sola, pulsa Descargar.";
+    bajar.focus();
+    setTimeout(function () { location.href = url; }, 800);
+  }
+  /* GitHub limita las consultas por conexión: si no responde, la versión que había al publicar esta página. */
+  function falla() { baja("0.25.0", sitio + "download/v0.25.0/" + "Xuper-TV-TV-" + "0.25.0" + ".apk"); }
   bajar.focus();
   r.open("GET", "https://api.github.com/repos/JuanBG07/XuperTV-PC-Releases/releases/latest");
-  r.timeout = 15000;
+  r.timeout = 8000;
   r.onerror = r.ontimeout = falla;
   r.onload = function () {
-    var i, m, l;
+    var i, l, v, n;
     try { l = JSON.parse(r.responseText).assets || []; } catch (e) { l = []; }
     for (i = 0; i < l.length; i++) {
-      m = /^Xuper-TV-TV-(\d+\.\d+\.\d+)\.apk$/.exec(l[i].name);
-      if (m) {
-        bajar.href = l[i].browser_download_url;
-        texto.textContent = "Versión " + m[1] + ". Si la descarga no empieza sola, pulsa Descargar.";
-        bajar.focus();
-        setTimeout(function () { location.href = bajar.href; }, 800);
-        return;
-      }
+      n = String(l[i].name);
+      v = n.slice("Xuper-TV-TV-".length, n.length - ".apk".length);
+      if (/^\d+\.\d+\.\d+$/.test(v) && n === "Xuper-TV-TV-" + v + ".apk") return baja(v, sitio + "download/v" + v + "/" + n);
     }
     falla();
   };

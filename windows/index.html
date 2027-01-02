@@ -1,0 +1,58 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="robots" content="noindex">
+<title>Xuper TV para Windows</title>
+<style>
+html, body { height: 100%; margin: 0; }
+body { display: flex; align-items: center; justify-content: center; background: #0d0e12; color: #f4f4f5; font-family: system-ui, Roboto, sans-serif; text-align: center; }
+main { padding: 24px; }
+img { width: 190px; max-width: 60vw; }
+p { margin: 18px 0 22px; font-size: 20px; color: #c9c9cf; }
+a { display: inline-block; padding: 15px 34px; border-radius: 12px; background: #ff8a3d; color: #1a0e05; font-size: 21px; font-weight: 700; text-decoration: none; }
+a:focus { outline: 4px solid #fff; outline-offset: 4px; }
+</style>
+</head>
+<body>
+<main>
+<img src="logo.svg" alt="Xuper TV">
+<p id="texto">Buscando la última versión para Windows…</p>
+<!-- Sin JavaScript, el botón baja la versión de respaldo. -->
+<a id="bajar" href="https://github.com/JuanBG07/XuperTV-PC-Releases/releases/download/v0.25.0/Xuper-TV-PC-Setup-0.25.0-x64.exe">Descargar</a>
+<noscript><p>Pulsa Descargar.</p></noscript>
+</main>
+<script>
+/* Lleva siempre al archivo de la última versión publicada. Escrito con lo más
+   básico: Downloader usa el navegador que traiga la tele. */
+(function () {
+  var texto = document.getElementById("texto"), bajar = document.getElementById("bajar"), r = new XMLHttpRequest();
+  var sitio = "https://github.com/JuanBG07/XuperTV-PC-Releases/releases/";
+  function baja(v, url) {
+    bajar.href = url;
+    texto.textContent = "Versión " + v + " para Windows. Si la descarga no empieza sola, pulsa Descargar.";
+    bajar.focus();
+    setTimeout(function () { location.href = url; }, 800);
+  }
+  /* GitHub limita las consultas por conexión: si no responde, la versión que había al publicar esta página. */
+  function falla() { baja("0.25.0", sitio + "download/v0.25.0/" + "Xuper-TV-PC-Setup-" + "0.25.0" + "-x64.exe"); }
+  bajar.focus();
+  r.open("GET", "https://api.github.com/repos/JuanBG07/XuperTV-PC-Releases/releases/latest");
+  r.timeout = 8000;
+  r.onerror = r.ontimeout = falla;
+  r.onload = function () {
+    var i, l, v, n;
+    try { l = JSON.parse(r.responseText).assets || []; } catch (e) { l = []; }
+    for (i = 0; i < l.length; i++) {
+      n = String(l[i].name);
+      v = n.slice("Xuper-TV-PC-Setup-".length, n.length - "-x64.exe".length);
+      if (/^\d+\.\d+\.\d+$/.test(v) && n === "Xuper-TV-PC-Setup-" + v + "-x64.exe") return baja(v, sitio + "download/v" + v + "/" + n);
+    }
+    falla();
+  };
+  r.send();
+})();
+</script>
+</body>
+</html>
