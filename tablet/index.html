@@ -9,19 +9,65 @@
 html, body { height: 100%; margin: 0; }
 body { display: flex; align-items: center; justify-content: center; background: #0d0e12; color: #f4f4f5; font-family: system-ui, Roboto, sans-serif; text-align: center; }
 main { padding: 24px; }
-img { width: 190px; max-width: 60vw; }
-p { margin: 18px 0 22px; font-size: 20px; color: #c9c9cf; }
+.dibujo { display: block; width: 210px; margin: 0 auto 22px; overflow: visible; }
+img { width: 170px; }
+p { max-width: 560px; margin: 16px auto 22px; font-size: 20px; color: #c9c9cf; }
 a { display: inline-block; padding: 15px 34px; border-radius: 12px; background: #ff8a3d; color: #1a0e05; font-size: 21px; font-weight: 700; text-decoration: none; }
 a:focus { outline: 4px solid #fff; outline-offset: 4px; }
+/* Pantalla baja, como la del televisor: el dibujo va al lado. */
+@media (max-height: 560px) and (min-width: 600px) {
+  main { display: flex; align-items: center; }
+  .dibujo { flex: none; width: 230px; margin: 0 48px 0 0; }
+  .datos { width: 400px; }
+}
+/* El mismo dibujo del anuncio de la app: el Android saluda y parpadea; en Windows se arma el logo. */
+.botBody { transform-origin: 80px 118px; animation: botSway 5s ease-in-out infinite; }
+.botArm { transform-origin: 116px 61px; animation: botWave 5s ease-in-out infinite; }
+.botEyes { transform-origin: 80px 38px; animation: botBlink 5s infinite; }
+.winTile { --x: -80px; --y: -70px; animation: winTile 7s cubic-bezier(.3, 0, .2, 1) infinite backwards; }
+.winTile:nth-child(2) { --x: 80px; animation-delay: .12s; }
+.winTile:nth-child(3) { --y: 70px; animation-delay: .24s; }
+.winTile:nth-child(4) { --x: 80px; --y: 70px; animation-delay: .36s; }
+.winMark { transform-origin: 67px 56px; animation: winMark 7s ease-out infinite; }
+@keyframes botSway { 0%, 36%, 100% { transform: none; } 9%, 27% { transform: rotate(-3deg); } 18% { transform: rotate(2deg); } }
+@keyframes botWave { 0%, 40%, 100% { transform: rotate(10deg); } 6%, 18%, 30% { transform: rotate(40deg); } 12%, 24% { transform: rotate(2deg); } }
+@keyframes botBlink { 0%, 60%, 64%, 100% { transform: none; } 62% { transform: scaleY(.1); } }
+@keyframes winTile { 0% { transform: translate(var(--x), var(--y)); opacity: 0; } 11%, 92% { transform: none; opacity: 1; } 96%, 100% { transform: none; opacity: 0; } }
+@keyframes winMark { 0%, 17% { transform: scale(.5); opacity: 0; } 21% { transform: scale(1.12); opacity: 1; } 24%, 92% { transform: none; opacity: 1; } 96%, 100% { transform: none; opacity: 0; } }
+@media (prefers-reduced-motion: reduce) { .dibujo * { animation: none; } }
 </style>
 </head>
 <body>
 <main>
+<svg class="dibujo" viewBox="0 0 134 124" aria-hidden="true">
+<g class="botShift"><g class="botBody" fill="#3ddc84">
+      <path d="M64 14l7 12M96 14l-7 12" stroke="#3ddc84" stroke-width="4" stroke-linecap="round"/>
+      <path d="M52 49a28 27 0 0 1 56 0z"/>
+      <g class="botEyes" fill="#10261a"><circle cx="68" cy="38" r="3.4"/><circle cx="92" cy="38" r="3.4"/></g>
+      <path d="M52 53h56v36a9 9 0 0 1-9 9H61a9 9 0 0 1-9-9z"/>
+      <rect x="63" y="91" width="12" height="27" rx="6"/>
+      <rect x="85" y="91" width="12" height="27" rx="6"/>
+      <rect class="botArm" x="110" y="29" width="12" height="38" rx="6"/>
+      <path d="M45 59L31 80" stroke="#3ddc84" stroke-width="12" stroke-linecap="round"/>
+      <g transform="rotate(-9 34 78)">
+        <g class="botTablet">
+          <rect x="11" y="49" width="46" height="61" rx="6" fill="#0c0c0f" stroke="#f3f4f7" stroke-width="2"/>
+          <rect x="16" y="54" width="36" height="51" rx="2" fill="#26262c"/>
+          <path d="M23 67h6l17 25h-6z" fill="#fff"/>
+          <path d="M46 67h-6L23 92h6z" fill="#ff8a3d"/>
+        </g>
+        <rect x="8" y="76" width="14" height="9" rx="4.5"/>
+      </g>
+    </g>
+</g>
+</svg>
+<div class="datos">
 <img src="logo.svg" alt="Xuper TV">
 <p id="texto">Buscando la última versión para tablet…</p>
 <!-- Sin JavaScript, el botón baja la versión de respaldo. -->
 <a id="bajar" href="https://github.com/JuanBG07/XuperTV-PC-Releases/releases/download/v0.25.0/Xuper-TV-Tablet-0.25.0.apk">Descargar</a>
 <noscript><p>Pulsa Descargar.</p></noscript>
+</div>
 </main>
 <script>
 /* Lleva siempre al archivo de la última versión publicada. Escrito con lo más
